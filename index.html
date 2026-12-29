@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva MQCTG / CIAC — Front 1004 & 1002</title>
+  <style>
+    :root {
+      --navy: #0B2739;
+      --navy-light: #133b54;
+      --blue: #019DF4;
+      --blue-dark: #0078c2;
+      --blue-soft: #e6f5fe;
+      --bg: #f3f6f9;
+      --surface: #ffffff;
+      --border: #dde5ed;
+      --text: #1c2b36;
+      --muted: #5a6c7d;
+      --green: #12805c;
+      --green-bg: #e7f6f0;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #c81e1e;
+      --red-bg: #fde8e8;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(11, 39, 57, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 2px 8px rgba(1, 157, 244, 0.4);
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: #b8d4e8;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.22);
+    }
+
+    /* Filter bar */
+    .toolbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 9px 14px 9px 36px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #f9fbfd;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(1, 157, 244, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: #eef3f7;
+      padding: 3px;
+      border-radius: 8px;
+      gap: 2px;
+    }
+
+    .pill {
+      border: none;
+      background: transparent;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Main Layout */
+    main {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 20px;
+      padding: 20px 24px;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar list */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      max-height: calc(100vh - 155px);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 86px;
+    }
+
+    @media (max-width: 960px) {
+      .sidebar {
+        position: static;
+        max-height: 420px;
+      }
+    }
+
+    .sidebar-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .agenda-list {
+      overflow-y: auto;
+      padding: 8px;
+      flex: 1;
+    }
+
+    .cat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      padding: 10px 10px 4px;
+    }
+
+    .agenda-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .agenda-item:hover {
+      background: #f4f9fd;
+      border-color: #d6eaf8;
+    }
+
+    .agenda-item.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+    }
+
+    .agenda-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .agenda-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .agenda-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ciac { background: var(--blue-soft); color: var(--blue-dark); }
+    .badge-personal { background: var(--amber-bg); color: var(--amber); }
+    .badge-no { background: var(--red-bg); color: var(--red); }
+    .badge-sla { background: #e8edf2; color: var(--navy); }
+    .badge-1004 { background: var(--purple-bg); color: var(--purple); }
+    .badge-both { background: var(--green-bg); color: var(--green); }
+
+    /* Detail Panel */
+    .detail-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px 22px;
+    }
+
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .detail-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .motivo-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .motivo-box.no-mqctg {
+      border-left-color: var(--red);
+      background: #fff8f8;
+    }
+
+    .motivo-box.personal {
+      border-left-color: var(--amber);
+      background: #fffdf5;
+    }
+
+    .motivo-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .motivo-field span {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .motivo-field strong {
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .btn-copy {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--blue);
+      color: var(--blue-dark);
+    }
+
+    /* Calculator Card */
+    .calc-card {
+      border: 2px solid #cbe7fa;
+      background: linear-gradient(180deg, #f6fbff 0%, #ffffff 100%);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(1, 157, 244, 0.14);
+    }
+
+    .calc-result {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .calc-result.warn-no {
+      background: var(--red);
+    }
+
+    .calc-result-main .label {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #9dd4f7;
+      font-weight: 700;
+    }
+
+    .calc-result.warn-no .label {
+      color: #ffd6d6;
+    }
+
+    .calc-result-main .value {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .calc-result-main .sub {
+      font-size: 13px;
+      color: #d6e9f7;
+      margin-top: 3px;
+    }
+
+    .calc-alert {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .calc-alert.amber { background: var(--amber-bg); color: #92400e; border: 1px solid #fcd34d; }
+    .calc-alert.red { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
+    .calc-alert.blue { background: var(--blue-soft); color: var(--navy); border: 1px solid #bae6fd; }
+
+    /* Two-column info grid inside detail */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .info-list li {
+      font-size: 13.5px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 6px;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .info-list.no-list li::before {
+      content: "✕";
+      left: 2px;
+      color: var(--red);
+      font-size: 12px;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafcfd;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: background 0.14s;
+    }
+
+    .check-item:hover { background: #f0f7fc; }
+    .check-item input { margin-top: 3px; accent-color: var(--blue); width: 16px; height: 16px; cursor: pointer; }
+    .check-item.checked { background: var(--green-bg); border-color: #a7f3d0; color: #065f46; text-decoration: line-through; }
+
+    /* Script box */
+    .script-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--navy);
+      white-space: pre-line;
+      position: relative;
+    }
+
+    .script-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 39, 57, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      border: none;
+      background: #eef3f7;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .ref-table th, .ref-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .ref-table th {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .empty-state {
+      padding: 30px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s;
+      pointer-events: none;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">ISLA</div>
+    <div>
+      <h1>Guía Operativa MQCTG & CIAC</h1>
+      <p>Herramienta de apoyo Front 1004 / 1002 · Cálculo de plazos y escalamientos</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-ghost" onclick="openModal('modal-reglas')">📘 Reglas de Oro & CIAC</button>
+    <button class="btn-ghost" onclick="openModal('modal-tabla')">📋 Tabla de Motivos</button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar casuística (ej: poste, logística, avería móvil, riesgo, factura, IP...)" oninput="renderList()" />
+  </div>
+  <div class="filter-groups">
+    <div class="pill-group" id="channelFilter">
+      <button class="pill active" data-val="all" onclick="setFilter('channel','all',this)">Todos</button>
+      <button class="pill" data-val="1004" onclick="setFilter('channel','1004',this)">1004</button>
+      <button class="pill" data-val="1002" onclick="setFilter('channel','1002',this)">1002</button>
+    </div>
+    <div class="pill-group" id="typeFilter">
+      <button class="pill active" data-val="all" onclick="setFilter('type','all',this)">Todas</button>
+      <button class="pill" data-val="ciac" onclick="setFilter('type','ciac',this)">Grupal (CIAC)</button>
+      <button class="pill" data-val="personal" onclick="setFilter('type','personal',this)">Personal</button>
+      <button class="pill" data-val="no" onclick="setFilter('type','no',this)">NO MQCTG</button>
+    </div>
+    <div class="pill-group" id="slaFilter">
+      <button class="pill active" data-val="all" onclick="setFilter('sla','all',this)">Plazo: Todos</button>
+      <button class="pill" data-val="same_day" onclick="setFilter('sla','same_day',this)">Mismo día</button>
+      <button class="pill" data-val="24h" onclick="setFilter('sla','24h',this)">24 horas</button>
+      <button class="pill" data-val="48h" onclick="setFilter('sla','48h',this)">48 horas</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span>Tipos de Agenda / Casuísticas</span>
+      <span id="countBadge">0</span>
+    </div>
+    <div class="agenda-list" id="agendaList"></div>
+  </aside>
+
+  <section class="detail-panel" id="detailPanel"></section>
+</main>
+
+<!-- Modal Reglas de Oro -->
+<div class="modal-backdrop" id="modal-reglas" onclick="if(event.target===this) closeModal('modal-reglas')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📘 Reglas de Oro: MQCTG y Área de CIAC</h2>
+      <button class="modal-close" onclick="closeModal('modal-reglas')">×</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px; font-size:14px;">
+      <div>
+        <h3 style="color:var(--navy); margin-bottom:4px;">¿Qué es MQCTG («Me quedo con tu Gestión»)?</h3>
+        <p>Se aplica únicamente cuando <strong>no podemos tramitar en Front</strong> lo que pide el cliente o cuando ha habido un <strong>incumplimiento de un compromiso previo</strong> (fuera de plazo, técnico no acude, mala actuación). El objetivo es que el cliente <strong>no tenga que volver a llamar</strong>.</p>
+      </div>
+      <div>
+        <h3 style="color:var(--navy); margin-bottom:4px;">¿Qué hace el área de CIAC?</h3>
+        <p>Es el equipo que recibe las <strong>agendas grupales</strong> de MQCTG. Asumen la propiedad del caso, llaman al cliente en la cita pactada, gestionan o coordinan con áreas externas (Provisión, Averías, ITSM, Riesgo, Planta Externa, Direcciones, etc.) y <strong>escalan automáticamente</strong> si detectan incumplimiento de SLA. Si tras 5 intentos no localizan al cliente, envían SMS.</p>
+      </div>
+      <div style="background:#f8fafc; border:1px solid var(--border); padding:14px; border-radius:10px;">
+        <h3 style="color:var(--navy); margin-bottom:6px;">⏰ Horarios permitidos para agendar</h3>
+        <ul class="info-list">
+          <li><strong>General (1004 / 1002):</strong> Lunes a Viernes de <strong>09:00 a 22:00h</strong>.</li>
+          <li><strong>Insatisfechos:</strong> Lunes a Viernes de <strong>09:00 a 15:30h</strong>.</li>
+          <li><strong>Prohibido agendar:</strong> Sábados, domingos y festivos nacionales.</li>
+          <li><strong>Agenda ya abierta:</strong> Si ya existe una agenda grupal para el mismo motivo, <strong>NUNCA abras otro MQCTG</strong>. Informa del nombre del gestor/hora y añade comentarios nuevos en la agenda existente.</li>
+          <li><strong>Si no sale nombre de gestor al crear la cita:</strong> Indicar al cliente que recibirá un SMS recordando la cita y el nombre del compañero asignado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tabla de Motivos -->
+<div class="modal-backdrop" id="modal-tabla" onclick="if(event.target===this) closeModal('modal-tabla')">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📋 Resumen de Motivos y Submotivos (Agenda)</h2>
+      <button class="modal-close" onclick="closeModal('modal-tabla')">×</button>
+    </div>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Motivo</th>
+          <th>Submotivo</th>
+          <th>Plazo / SLA</th>
+        </tr>
+      </thead>
+      <tbody id="refTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copiado al portapapeles</div>
+
+<script>
+// Festivos nacionales fijos en España (MM-DD) + principales móviles aproximados 2025-2027
+const HOLIDAYS_MMDD = [
+  "01-01", // Año Nuevo
+  "01-06", // Reyes
+  "05-01", // Día del Trabajo
+  "08-15", // Asunción
+  "10-12", // Fiesta Nacional
+  "11-01", // Todos los Santos
+  "12-06", // Constitución
+  "12-08", // Inmaculada
+  "12-25"  // Navidad
+];
+const HOLIDAYS_EXACT = [
+  "2025-04-18", "2026-04-03", "2027-03-26" // Viernes Santo
+];
+
+const AGENDAS = [
+  // ==================== PROVISIÓN ====================
+  {
+    id: "prov-instalacion",
+    category: "Provisión (Pedidos)",
+    title: "Provisión — Pedido con Instalación",
+    shortDesc: "Demora, incumplimiento de cita o alarma en trabajo en domicilio",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Provisión - Pedido con Instalación",
+    submotivo: "Pedido con Instalación CT",
+    slaType: "24h_tech",
+    slaLabel: "24h laborables (posterior a cita técnica)",
+    creationMode: "Guiada (tras Priorizar tarea)",
+    whenWhy: [
+      "La tarea 'Trabajo en domicilio (Técnico)' está en estado Incumplida o En curso con alarma.",
+      "Ha habido demora o incumplimiento de cita por parte del técnico.",
+      "Se hace MQCTG porque se ha incumplido el compromiso previo con el cliente y requiere seguimiento/escalado por CIAC."
+    ],
+    whenNot: [
+      "Si la tarea está En curso (en plazo): solo informa de la 'Fecha última cita' o gestiona/modifica la cita.",
+      "Si el técnico no ha llegado aún pero en sistema la cita NO consta incumplida (horario rebasado): NO hacer MQCTG; disculparse e indicar posible retraso.",
+      "Si ya existe una agenda grupal abierta para ese seguimiento."
+    ],
+    steps: [
+      "Comprobar en Seguimiento -> 'Citas agendadas con el cliente' que NO exista agenda grupal abierta.",
+      "Si puedes citar al técnico, CITA primero desde 'Gestionar cita instalación'.",
+      "Pulsar en 'PRIORIZAR tarea' desde el enlace del panel.",
+      "Al cerrar la confirmación, completar la Agenda Guiada (nunca antes de 24h y siempre posterior a la cita de instalación).",
+      "Añadir comentarios detallados e informar el nombre del gestor asignado."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de provisión."
+2. [Si hay cita]: "Te llamaremos después de la cita de instalación para asegurar que todo haya ido bien. ¿Cuándo te viene bien que te llamemos?"
+   [Si NO hay cita]: "Tendremos información en 24 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. Se va a encargar personalmente de tu caso y estará informándote en todo momento hasta que se solucione. No tienes que volver a llamar."`
+  },
+  {
+    id: "prov-logistica",
+    category: "Provisión (Pedidos)",
+    title: "Provisión — Pedido Logística Fija / Móvil",
+    shortDesc: "Demora entrega, cancelación Almacén Preparado+, Zcontactos o postventa",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Provisión - Pedido Logística Fija Móvil",
+    submotivo: "Pedido logística fija/móvil CT",
+    slaType: "same_day",
+    slaLabel: "Mismo día laborable (L-V) / Lunes si es S-D",
+    noSameDayCheck: true,
+    creationMode: "Guiada (si Incumplida) / Manual (si En curso o Terminada)",
+    whenWhy: [
+      "Tarea Logística Incumplida (demora en la entrega).",
+      "Tarea En curso: cliente pide cancelación/cambio y el estado logístico ya es 'Almacén: Preparado' o posterior (indicar además que rechace mercancía).",
+      "Tarea Terminada: disconformidad con entrega, Zcontactos (albarán, garantía, desistimiento 14 días, reparación <14 días salvo electrodomésticos wifi/balizas/metaquest/anillo salud), o postventa por formulario sin respuesta en 48h."
+    ],
+    whenNot: [
+      "Si el cliente pide cancelar y el estado es 'PEDIDO CREADO' o 'ALMACÉN: EN PREPARACIÓN': se cancela directo en Front (sin MQCTG).",
+      "Si la tarea está en plazo sin incidencias.",
+      "Si consta entregado en SAP pero la tarea aún no está Terminada: abrir primero Agenda Personal (1h) hasta que pase a Terminada."
+    ],
+    steps: [
+      "Verificar que no haya agenda grupal abierta en el seguimiento.",
+      "Si está Incumplida: Priorizar tarea -> Agenda Guiada. Si está En curso (Almacén Preparado+) o Terminada: 'Abrir Agenda de seguimiento' (manual).",
+      "Programar fecha en calendario para el MISMO DÍA (L-V) o el lunes (si es S-D). ¡NO marcar el check 'Cita en el día'!",
+      "Incluir en comentarios todos los detalles (y código de formulario si es postventa)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de logística."
+2. [Lunes a Viernes]: "Tendremos información durante el día de hoy, ¿cuándo te viene bien quedar para que te llamemos?"
+   [Sábado o Domingo]: "Te llamaremos el lunes, ¿cuándo te viene bien?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. Se va a encargar personalmente de tu caso. No tienes que volver a llamar."`
+  },
+  {
+    id: "prov-autoinstalacion",
+    category: "Provisión (Pedidos)",
+    title: "Provisión — Pedido con Autoinstalación",
+    shortDesc: "Demora / incumplimiento o disconformidad con entrega",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Provisión - Pedido con Autoinstalación",
+    submotivo: "Pedido con Autoinstalación CT",
+    slaType: "24h",
+    slaLabel: "24h laborables (Incumplida) / Mismo día (Terminada disconformidad)",
+    noSameDayCheck: true,
+    creationMode: "Guiada (Incumplida/Alarma) / Manual (Terminada)",
+    whenWhy: [
+      "Tarea Autoinstalación Incumplida o En curso con alarma (Plazo: 24h laborables).",
+      "Tarea Autoinstalación Terminada donde el cliente manifiesta disconformidad con la entrega (Plazo: mismo día laborable L-V, NO usar 'Cita en el día')."
+    ],
+    whenNot: [
+      "Si está en curso y en plazo: informar fecha compromiso o usar 'Reanudar orden' si el cliente pide adelantar aplazamiento."
+    ],
+    steps: [
+      "Comprobar que no exista agenda grupal previa.",
+      "Si es Incumplida/Alarma: Priorizar tarea -> Agenda Guiada a 24h laborables.",
+      "Si es Terminada (disconformidad entrega): Abrir Agenda manual para el mismo día (L-V) o lunes (S-D) sin usar check 'Cita en el día'."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de provisión / logística."
+2. "Tendremos información en 24 horas laborables [o durante el día de hoy si es disconformidad de entrega]. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "prov-incumplimiento-incidencia",
+    category: "Provisión (Pedidos)",
+    title: "Provisión — Pedido Incumplido / En Incidencia",
+    shortDesc: "Tarea Pedido incumplida o Tarea Incidencia con alarma/incumplida",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Provisión - Provisión con incumplimiento / Pedido en Incidencia",
+    submotivo: "Incumplimiento CT / Pedido en Incidencia CT",
+    slaType: "24h",
+    slaLabel: "24h laborables (nunca antes)",
+    creationMode: "Guiada (tras Priorizar tarea)",
+    whenWhy: [
+      "Tarea Pedido en estado Incumplida.",
+      "Tarea Incidencia en estado En curso con alarma o Incumplida."
+    ],
+    whenNot: [
+      "Si el pedido está en plazo o ya existe agenda grupal abierta.",
+      "Incidencias de portabilidad: las trata el grupo Seguimiento de la portabilidad."
+    ],
+    steps: [
+      "Verificar ausencia de agenda grupal abierta.",
+      "Pulsar 'Priorizar tarea' en la tarea Pedido o tarea Incidencia.",
+      "Completar la Agenda Guiada a 24h laborables (nunca antes) con comentarios claros."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de provisión."
+2. "Tendremos información en 24 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. Se va a encargar personalmente de tu caso. No tienes que volver a llamar."`
+  },
+  {
+    id: "prov-mala-actuacion",
+    category: "Provisión (Pedidos)",
+    title: "Provisión — Reclamación Mala Actuación Técnico",
+    shortDesc: "Tarea Trabajo en domicilio terminada + cliente reclama desperfectos/mala instalación",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Provisión - Reclamación",
+    submotivo: "Reclamación CT",
+    slaType: "24h",
+    slaLabel: "24h laborables (nunca antes)",
+    creationMode: "Guiada (al finalizar apertura de CP)",
+    whenWhy: [
+      "La tarea 'Trabajo en domicilio (Técnico)' está Terminada y el cliente reclama una mala instalación o desperfectos en su domicilio."
+    ],
+    whenNot: [
+      "NUNCA abrir CP de provisión motivo demora/incumplimiento de cita (para demoras se prioriza; si pide nº reclamación, usar 'No conformidad con política')."
+    ],
+    steps: [
+      "Verificar que no hay agenda grupal abierta.",
+      "Desde la tarea 'Trabajo en domicilio (Técnico)' terminada, abrir CP: 'Abrir problema de mala actuación en domicilio de cliente'.",
+      "En la pantalla de confirmación del CP, crear la Agenda Guiada a 24h laborables."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de provisión."
+2. "Tendremos información en 24 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "prov-tvsat",
+    category: "Provisión (Pedidos)",
+    title: "Reclamación de Provisión TV Sat",
+    shortDesc: "Pedido de TV Satélite fuera de plazo",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Reclamación de Provisión",
+    submotivo: "Con Instalación Tv Sat",
+    slaType: "24h",
+    slaLabel: "24h laborables (nunca antes)",
+    creationMode: "Manual",
+    whenWhy: [
+      "Cliente reclama provisión de un pedido de TV Satélite y comprobamos (CO + Web de ventas) que está fuera de plazo."
+    ],
+    whenNot: [
+      "Si no hay pedido efectuado: pedir disculpas y gestionar el pedido (NO MQCTG).",
+      "Si está dentro de plazo: informar plazo (NO MQCTG)."
+    ],
+    steps: [
+      "Comprobar si ya tiene agenda abierta para este motivo.",
+      "Confirmar en CO + Web de ventas que el pedido existe y está fuera de plazo.",
+      "Abrir agenda manual con plazo mínimo de 24h laborables."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de provisión."
+2. "Tendremos información en 24 horas. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "postventa-sin-seguimiento",
+    category: "Provisión (Pedidos)",
+    title: "Postventa Logística — Sin Seguimiento (Contingencia)",
+    shortDesc: "Seguimiento cerrado automático >60 días o pedidos antes de Nov 2024",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Postventa Logística",
+    submotivo: "Sin Seguimiento",
+    slaType: "same_day",
+    slaLabel: "Mismo día laborable (L-V) / Lunes si es S-D",
+    noSameDayCheck: true,
+    creationMode: "Manual desde Telco",
+    whenWhy: [
+      "Caso de postventa logística donde no es posible activar el Seguimiento desde panel porque el seguimiento se cerró automáticamente hace >60 días o el pedido es anterior a noviembre de 2024."
+    ],
+    whenNot: [
+      "Si el seguimiento se cerró automáticamente hace <60 días: abrir ITSM Panel + Agenda Personal (Gestión Propia / Gestión Aplazada) y cuando se reactive el seguimiento, abrir Provisión / Pedido logístico."
+    ],
+    steps: [
+      "Confirmar que el pedido tiene seguimiento cerrado >60 días o es anterior a nov 2024.",
+      "Abrir agenda manual desde Telco: Postventa logística / Sin Seguimiento.",
+      "Programar para el mismo día (L-V) o el lunes (S-D) con todos los detalles en comentarios."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de logística."
+2. "Tendremos información durante el día de hoy [o el lunes si es fin de semana], ¿cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== AVERÍAS ====================
+  {
+    id: "averias-tecnico",
+    category: "Averías",
+    title: "Averías — Resolución Técnico / Logístico / Incidencia",
+    shortDesc: "Avería fuera de plazo (>48h) o incumplimiento de cita",
+    type: "ciac",
+    channels: ["1004", "1002"],
+    motivo: "Averías - Resolución Técnico / Pedido Logístico / Incidencia / Incumplimiento",
+    submotivo: "Resolución Técnico CT / Pedido Logístico CT / Avería con Incidencia CT / Incumplimiento CT",
+    slaType: "24h_tech",
+    slaLabel: "24h laborables (y posterior a cita técnica si existe)",
+    creationMode: "Guiada (tras Priorizar tarea)",
+    whenWhy: [
+      "La avería (fijo/fibra/TV) ha superado el plazo de resolución (consta Incumplida) o ha habido incumplimiento de cita.",
+      "Aplica tanto a agentes 1004 como 1002 (si eres 1002 y el CP está pendiente de cliente, continúa primero el diagnóstico)."
+    ],
+    whenNot: [
+      "AVERÍA MÓVIL: NUNCA procede seguimiento ni MQCTG.",
+      "Avería en plazo (<48h): NO MQCTG. Informar plazo (1004 puede usar 'Reiterar problema').",
+      "Sin avería abierta o avería cerrada que persiste: abrir avería nueva (NO MQCTG)."
+    ],
+    steps: [
+      "Comprobar SIEMPRE si ya existe agenda abierta para este motivo.",
+      "Si es Trabajo en domicilio sin cita, CITA primero desde 'Gestionar cita instalación'.",
+      "Pulsar 'Priorizar tarea' en la tarea correspondiente (o en la tarea Avería si no tiene tareas asociadas).",
+      "Si es Envío Logístico, rellenar contacto y comentarios en la pantalla de priorización.",
+      "Completar Agenda Guiada a 24h laborables (si hay cita técnica, siempre posterior a la cita y nunca antes de 24h)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de averías."
+2. [Con cita técnico]: "Te llamaremos después de la cita del técnico para asegurar que todo haya ido bien. ¿Cuándo te viene bien que te llamemos?"
+   [Sin cita / resto]: "Tendremos información en 24 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "averias-mala-actuacion",
+    category: "Averías",
+    title: "Averías — Mala Actuación Técnico en Domicilio",
+    shortDesc: "Exclusivo 1004 · Trabajo en domicilio terminado + reclamación",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Averías - Reclamación",
+    submotivo: "Reclamación CT",
+    slaType: "24h",
+    slaLabel: "24h laborables (nunca antes)",
+    creationMode: "Guiada (desde confirmación de CP)",
+    whenWhy: [
+      "La tarea 'Trabajo en domicilio (Técnico)' está Terminada y el cliente reclama una mala actuación del técnico.",
+      "Exclusivo para agentes 1004."
+    ],
+    whenNot: [
+      "No aplica a agentes 1002.",
+      "Si ya tiene agenda abierta para este motivo."
+    ],
+    steps: [
+      "Confirmar que no tiene agenda previa.",
+      "Abrir CP desde la tarea 'Trabajo en domicilio (Técnico)' -> 'Abrir problema de mala actuación en domicilio de cliente'.",
+      "Desde la pantalla de confirmación del CP, abrir Agenda Guiada a 24h laborables."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de averías."
+2. "Tendremos información en 24 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "averias-tvsat",
+    category: "Averías",
+    title: "Averías TV Satélite",
+    shortDesc: "Avería abierta en Siebel con más de 48h desde apertura de CP",
+    type: "ciac",
+    channels: ["1004", "1002"],
+    motivo: "Averías",
+    submotivo: "Resolución Técnico Tv Sat",
+    slaType: "24h",
+    slaLabel: "24h laborables (nunca antes)",
+    creationMode: "Manual (indicando CP, Siebel y reclamación)",
+    whenWhy: [
+      "El cliente tiene avería TV Sat abierta en Siebel (CP cerrado indicando Siebel + Rk abierta en Siebel) y lleva abierta MÁS de 48h (calculado desde apertura del CP)."
+    ],
+    whenNot: [
+      "Si no hay avería abierta: abrirla (1004 abre CP; 1002 abre/cierra CP y abre Rk Siebel). NO MQCTG.",
+      "Si lleva abierta < 48h: NO MQCTG."
+    ],
+    steps: [
+      "Comprobar si ya existe agenda abierta.",
+      "Verificar en Web de ventas / Siebel que lleva >48h desde apertura del CP.",
+      "Si eres 1004: abrir reclamación en Web de ventas (motivo asistencia SAT). Si eres 1002: revisar solicitud SAT / instalación en Siebel.",
+      "Abrir agenda manual Averías / Resolución Técnico Tv Sat indicando CP, Siebel y nº reclamación a 24h laborables."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de averías."
+2. "Tendremos información en 24 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== ITSM / INCIDENCIAS ====================
+  {
+    id: "itsm-panel",
+    category: "ITSM / Incidencias Sistemas",
+    title: "Problemas Contratación (Panel de Control)",
+    shortDesc: "Incidencia automática o manual en configuración de oferta / PVP / terminal",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Problemas Contratación",
+    submotivo: "Problemas Contratación CT",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Guiada (desde Panel de Control)",
+    whenWhy: [
+      "Error automático en Panel de Control que impide configurar oferta/contratar (sin pedido en vuelo).",
+      "Registro manual desde parte inferior de pantalla por: errores Recomendador/demandas, no aparece modelo/PVP, faltan características del terminal."
+    ],
+    whenNot: [
+      "Si el error indica que el cliente tiene un 'pedido en curso/vuelo': no abrir incidencia improcedente.",
+      "Si el Control de Duplicados detecta un ticket ya abierto y no resuelto: NO duplicar, informar al cliente y añadir comentarios."
+    ],
+    steps: [
+      "Comprobar si ya tiene incidencia/agenda abierta.",
+      "Abrir ticket desde el enlace automático o 'Registro de ticket' manual (rellenar qué quiere contratar, motivo, comentarios y adjuntos si aplica).",
+      "Revisar el Control de Duplicados al pulsar Crear.",
+      "Al cerrar confirmación, completar la Agenda Guiada a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de incidencias."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "itsm-manual",
+    category: "ITSM / Incidencias Sistemas",
+    title: "ITSM — Contratación, Parque Telco o Caídas",
+    shortDesc: "Resto de incidencias gestionadas por ITSM (fuera de Panel)",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "ITSM",
+    submotivo: "Incidencias de Contratación y Gestión / Parque Telco / Ralentización y Caídas",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Manual (indicando nº de ITSM)",
+    whenWhy: [
+      "No puedes tramitar una gestión por incidencia de Contratación y Gestión, actualización de Parque Telco, o Ralentización/Caídas de aplicaciones."
+    ],
+    whenNot: [
+      "Si ya existe ITSM/agenda abierta para la misma gestión.",
+      "Si se puede abrir directamente vía Panel de Control (usar agenda guiada Problemas Contratación)."
+    ],
+    steps: [
+      "Verificar que no exista ITSM/agenda previa.",
+      "Abrir el ticket ITSM correspondiente y anotar su número.",
+      "Abrir agenda manual motivo ITSM + submotivo exacto indicando el nº de ITSM.",
+      "Programar cita a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de incidencias."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== PLANTA EXTERNA ====================
+  {
+    id: "planta-externa",
+    category: "Planta Externa",
+    title: "Planta Externa (Petter fuera de plazo)",
+    shortDesc: "Poste caído, CTO abierta, arqueta, cableado con Petter superado",
+    type: "ciac",
+    channels: ["1004", "1002"],
+    motivo: "Planta Externa",
+    submotivo: "Planta Externa",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Manual (incluyendo nº de Petter)",
+    whenWhy: [
+      "Ya existe incidencia abierta en Petter sin respuesta y:",
+      "— Catalogada estética/obras/urgente y lleva >30 días (plazo reclamable) o >40 días.",
+      "— Catalogada como PELIGROSA y ha superado las 24h."
+    ],
+    whenNot: [
+      "Si NO hay incidencia en Petter: el cliente debe abrirla él mismo en https://petter.telefonica.es (chatbot IA). NO MQCTG.",
+      "Si es estética/obras/urgente y han pasado <30 días: informar plazo máx. 40 días. NO MQCTG.",
+      "Si está parada 'Pendiente de pago' del peticionario (variaciones/asesoramientos): facilitar correo atencionusuarios.petter@telefonica.com."
+    ],
+    steps: [
+      "Comprobar si ya tiene agenda abierta.",
+      "Consultar en Petter el estado, tipología (peligrosa vs estética/obras) y fecha de apertura.",
+      "Confirmar que supera el plazo (>24h peligrosa o >30/40 días resto).",
+      "Abrir agenda manual Planta Externa / Planta Externa incluyendo el código de Petter a 48h laborables."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de planta externa."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== RIESGO ====================
+  {
+    id: "riesgo-denegado",
+    category: "Riesgo (Crédito)",
+    title: "Gestión Riesgo — Operación Denegada",
+    shortDesc: "Denegación por Análisis de Riesgo al tramitar (excepto R2R)",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Gestión Riesgo",
+    submotivo: "Gestión Riesgo CT",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Guiada (WF integrado en enlace de error)",
+    whenWhy: [
+      "Al tramitar cualquier gestión (excepto R2R) aparece el mensaje 'Análisis Riesgo - DENEGADO OPERACION ANALISIS RIESGO'."
+    ],
+    whenNot: [
+      "Operaciones R2R (excluidas).",
+      "Si ya tiene agenda/seguimiento abierto y ya hay respuesta: informar y finalizar gestión en Front."
+    ],
+    steps: [
+      "Comprobar si ya tiene agenda/WF abierto para este motivo.",
+      "Abrir incidencia desde el enlace habilitado en el aviso de Análisis Riesgo (rellenar comentarios + crear ticket WF).",
+      "Al cerrar la confirmación, completar Agenda Guiada Gestión Riesgo a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de Crédito."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "riesgo-restriccion",
+    category: "Riesgo (Crédito)",
+    title: "Restricción Llamadas Riesgo",
+    shortDesc: "Cliente solicita quitar una restricción de llamadas aplicada por Riesgo",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Restricción Llamadas Riesgo",
+    submotivo: "Restricción Llamadas Riesgo",
+    slaType: "48h",
+    slaLabel: "48h laborables (Ej: Jueves 18h → Lunes 18h)",
+    creationMode: "Manual + WF C_Restricción_Llamadas_Riesgo_Isla/Insatisfechos",
+    whenWhy: [
+      "El cliente solicita levantar una restricción de llamadas que fue aplicada por el área de Riesgo."
+    ],
+    whenNot: [
+      "Si ya existe agenda/WF abierto (si tiene respuesta, ejecutar y finalizar)."
+    ],
+    steps: [
+      "Comprobar si ya tiene agenda/WF abierto.",
+      "Abrir el WF 'C_Restricción_Llamadas_Riesgo_Isla/Insatisfechos'.",
+      "Abrir agenda manual Restricción Llamadas Riesgo a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de Crédito."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== DIRECCIONES Y COBERTURA ====================
+  {
+    id: "dir-nueva",
+    category: "Direcciones y Cobertura",
+    title: "Nueva Dirección / Corrección Dirección",
+    shortDesc: "Dirección no existe en Telco o requiere corrección de domicilio instalación",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Nueva Dirección (o Direcciones)",
+    submotivo: "Nueva Dirección CT (o Direcciones)",
+    slaType: "same_day",
+    slaLabel: "Mismo día laborable (L-V) / Lunes si es S-D",
+    noSameDayCheck: true,
+    creationMode: "Guiada (Alta dirección) / Manual (Corrección)",
+    whenWhy: [
+      "Alta/traslado/envío/facturación en una dirección que no se puede crear en Telco (abrir ticket en búsqueda avanzada + Agenda Guiada Nueva Dirección CT).",
+      "Corrección de la dirección de instalación (Agenda manual Direcciones / Direcciones)."
+    ],
+    whenNot: [
+      "Si el Control de Duplicados muestra un ticket de dirección ya resuelto: tramitar desde 'Continuar gestión'.",
+      "Si ya existe agenda abierta sin resolver: informar gestor y añadir comentarios."
+    ],
+    steps: [
+      "Comprobar que no haya agenda/incidencia abierta.",
+      "Para Alta dirección: abrir ticket desde 'abrir ticket aquí' (rellenar qué quiere contratar, Tipo de gestión solicitada, referencia catastral si es posible).",
+      "OJO: Aunque la agenda guiada salga precargada a 48h, MODIFICARLA al MISMO DÍA laborable (L-V) o lunes (S-D). ¡NO usar check 'Cita en el día'!"
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de direcciones."
+2. [L-V]: "Tendremos información durante el día de hoy, ¿cuándo te viene bien quedar para que te llamemos?"
+   [S-D]: "Te llamaremos el lunes, ¿a qué hora te viene bien?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "cobertura",
+    category: "Direcciones y Cobertura",
+    title: "Regularización de Cobertura (Análisis Fibra)",
+    shortDesc: "Posible cobertura fibra (Falso Negativo) requiere análisis",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Análisis Cobertura",
+    submotivo: "Análisis de cobertura CT",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Guiada (desde Solicitud análisis de cobertura)",
+    whenWhy: [
+      "El cliente solicita fibra y Telco indica 'Posible Cobertura de Fibra. Requiere análisis para confirmar (abrir Falso Negativo)'."
+    ],
+    whenNot: [
+      "Si ya tiene incidencia resuelta en Control de Duplicados: informar y tramitar desde 'Continuar gestión'.",
+      "Si ya tiene agenda abierta pendiente."
+    ],
+    steps: [
+      "Verificar si ya existe agenda/incidencia abierta.",
+      "Pulsar en 'Solicitud análisis de cobertura' -> abrir incidencia rellenando qué quiere contratar, comentarios y referencia catastral (recomendado).",
+      "Comprobar Control de Duplicados.",
+      "Completar Agenda Guiada Análisis Cobertura a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de cobertura."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== GESTIONES ESPECIALES CIAC ====================
+  {
+    id: "traslado-complejo",
+    category: "Gestiones Especiales CIAC",
+    title: "Traslado Complejo (Fibra ↔ Radio)",
+    shortDesc: "Origen Fibra→Radio o Radio→Radio/Fibra",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Traslado Complejo",
+    submotivo: "Traslado Complejo",
+    slaType: "same_day",
+    slaLabel: "Mismo día laborable (L-V) / Lunes si es S-D (CIAC llama en 24h lab.)",
+    noSameDayCheck: true,
+    creationMode: "Manual",
+    whenWhy: [
+      "Cliente solicita traslado entre tecnologías complejas: Fibra → Radio, o Radio → Radio / Fibra.",
+      "Lo gestiona directamente el equipo de CIAC."
+    ],
+    whenNot: [
+      "Traslados estándar Fibra→Fibra que se tramitan en Front.",
+      "Si ya tiene agenda abierta para este motivo."
+    ],
+    steps: [
+      "Verificar que no exista agenda previa.",
+      "Abrir agenda manual Traslado Complejo / Traslado Complejo.",
+      "Programar fecha en el calendario para el mismo día (L-V) o el lunes (S-D). ¡NO usar check 'Cita en el día'!",
+      "Anotar TODOS los datos necesarios en comentarios (y si requiere algún pedido posterior tras el traslado)."
+    ],
+    script: `1. "Te pueden llamar durante las siguientes 24h laborables, ¿cuándo te viene bien quedar para que te llamemos?"
+2. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. Se va a encargar personalmente de tu caso y estará informándote en todo momento hasta que se solucione. No tienes que volver a llamar."`
+  },
+  {
+    id: "gestion-no-disponible",
+    category: "Gestiones Especiales CIAC",
+    title: "Gestión no disponible (IP / Reaprovisionamiento)",
+    shortDesc: "Exclusivamente cambio de direccionamiento IP o reaprovisionamiento",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Gestión no disponible",
+    submotivo: "Gestión no disponible",
+    slaType: "24h",
+    slaLabel: "24h laborables (nunca antes)",
+    creationMode: "Manual",
+    whenWhy: [
+      "Aplica EXCLUSIVAMENTE para solicitudes de: cambio de direccionamiento IP o reaprovisionamiento.",
+      "No se puede tramitar en Front y lo gestiona CIAC."
+    ],
+    whenNot: [
+      "No usar este motivo como cajón de sastre para otras gestiones."
+    ],
+    steps: [
+      "Comprobar si ya existe agenda abierta.",
+      "Abrir agenda manual Gestión no disponible / Gestión no disponible indicando exactamente qué hay que realizar.",
+      "Programar cita a 24h laborables (nunca antes)."
+    ],
+    script: `1. "Tendremos información en 24h, ¿cuándo te viene bien quedar para que te llamemos?"
+2. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. Se va a encargar personalmente de tu caso. No tienes que volver a llamar."`
+  },
+  {
+    id: "facturacion-tvsat",
+    category: "Gestiones Especiales CIAC",
+    title: "Reclamación de Facturación TV Sat",
+    shortDesc: "RK de factura independiente TV Sat >48h laborables sin respuesta",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Tv Sat Facturación",
+    submotivo: "Tv Sat Facturación",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Manual (incluyendo Código de Reclamación)",
+    whenWhy: [
+      "Cliente reclama una RK de TV Sat (facturación independiente de la factura regular) y han pasado MÁS de 48h laborables sin respuesta."
+    ],
+    whenNot: [
+      "Si es facturación regular Movistar: NUNCA MQCTG (lo lleva CGR).",
+      "Si no hay RK abierta: abrirla (NO MQCTG). Si lleva <48h laborables: informar plazo (NO MQCTG)."
+    ],
+    steps: [
+      "Comprobar en Web de Ventas si la RK ya está contestada o si lleva <48h laborables.",
+      "Si supera 48h laborables sin respuesta y no tiene agenda previa, abrir agenda manual Tv Sat Facturación.",
+      "Incorporar el Código de Reclamación y citar a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de facturación."
+2. "Tendremos información en 48 horas laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "privacidad",
+    category: "Gestiones Especiales CIAC",
+    title: "Privacidad (Ejercicio de Derechos)",
+    shortDesc: "Cliente solicita ejercer derechos de política de privacidad",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Privacidad",
+    submotivo: "Privacidad",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Manual + WF C_Solo ejercicio derechos política privacidad",
+    whenWhy: [
+      "El cliente solicita ejercer un derecho de privacidad que requiere tramitación por área comercial/privacidad."
+    ],
+    whenNot: [
+      "Si ya tiene agenda/WF abierto para este motivo."
+    ],
+    steps: [
+      "Verificar ausencia de agenda/WF previo.",
+      "Abrir WF genérico 'C_Solo ejercicio derechos política privacidad'.",
+      "Abrir agenda manual Privacidad / Privacidad indicando el nº de WF a 48h laborables (nunca antes)."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de privacidad."
+2. "Tendremos información en 48h laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+  {
+    id: "abono-social",
+    category: "Gestiones Especiales CIAC",
+    title: "Abono Social (Fuera de plazo)",
+    shortDesc: "Documentación enviada hace >3 semanas (postal) o >5 días (email)",
+    type: "ciac",
+    channels: ["1004"],
+    motivo: "Abono Social",
+    submotivo: "Abono Social",
+    slaType: "48h",
+    slaLabel: "48h laborables (nunca antes)",
+    creationMode: "Manual + WF C_WF_ISLA_ABONO_SOCIAL",
+    whenWhy: [
+      "El cliente YA envió la documentación del Abono Social y han pasado más de 3 semanas (correo postal) o más de 5 días (email) sin respuesta."
+    ],
+    whenNot: [
+      "Si el cliente aún NO ha enviado la documentación: informar operativa y plazos (3 semanas postal / 5 días email). NO MQCTG.",
+      "Si está dentro de plazo."
+    ],
+    steps: [
+      "Verificar que no exista agenda/WF previo.",
+      "Confirmar que se superó el plazo (3 semanas postal / 5 días email).",
+      "Abrir WF 'C_WF_ISLA_ABONO_SOCIAL' y agenda manual Abono Social indicando el nº de WF a 48h laborables."
+    ],
+    script: `1. "Le paso el asunto a mis compañeros del área de abono social."
+2. "Tendremos información en 48h laborables. ¿Cuándo te viene bien quedar para que te llamemos?"
+3. "La persona de nuestro equipo que contactará contigo se llama [NOMBRE GESTOR]. No tienes que volver a llamar."`
+  },
+
+  // ==================== AGENDA PERSONAL / GESTIÓN PROPIA ====================
+  {
+    id: "personal-atencion",
+    category: "Agenda Personal (Gestión Propia)",
+    title: "Gestión Propia — Seguimiento Gestiones Atención",
+    shortDesc: "Casos que SÍ resuelves tú en Front pero debes posponer (1002 y 1004)",
+    type: "personal",
+    channels: ["1004", "1002"],
+    motivo: "Gestión Propia",
+    submotivo: "Seguimiento Gestiones Atención",
+    slaType: "custom",
+    slaLabel: "Acordado con el cliente (Agenda Personal)",
+    creationMode: "Manual (Tipo: Personal)",
+    whenWhy: [
+      "1002: Averías donde hay que re-llamar para pruebas de diagnóstico (no está en casa o llama desde la línea averiada sin otro teléfono).",
+      "1004 Deuda: Pago aplazado (no tiene tarjeta a mano), verificar ejecución (liberación, reenvío, fraccionamiento) o consulta detallada (compensación).",
+      "1004 Pedidos: Acompañamiento sin incumplimiento (confirmar Netflix, entrega, restricción) o seguimiento cerrado <60 días.",
+      "1004 Reclamaciones: Conceptos no facturados o RK indemnización avería sin factura emitida aún."
+    ],
+    whenNot: [
+      "1002: Si el cliente da otro teléfono para llamarle en el momento, NO agendes (llama por línea 2 y cuelga línea 1).",
+      "Si corresponde escalamiento a CIAC (MQCTG grupal)."
+    ],
+    steps: [
+      "Comprobar que no tenga ya una agenda abierta para este motivo.",
+      "Abrir Agenda Personal -> Motivo: Gestión Propia / Submotivo: Seguimiento Gestiones Atención.",
+      "Hacer seguimiento tú mismo hasta conformidad del cliente.",
+      "Si tras 5 intentos no localizas al cliente, enviar SMS desde la Agenda y cerrar."
+    ],
+    script: `[1004]: "Yo me encargo de darte seguimiento y de informarte: no tienes que volver a llamar. Tendré información en X horas/días, ¿cuándo te viene bien quedar para que te llame?"
+[1002]: "Yo me encargo de darte seguimiento: no tienes que volver a llamar. ¿Cuándo te viene bien quedar para que te llame?"`
+  },
+  {
+    id: "personal-comercial",
+    category: "Agenda Personal (Gestión Propia)",
+    title: "Gestión Propia — Seguimiento Gestiones Comerciales",
+    shortDesc: "Exclusivo 1004 · Recuperación línea (24h), GDD offline, consulta máx. 7 días",
+    type: "personal",
+    channels: ["1004"],
+    motivo: "Gestión Propia",
+    submotivo: "Seguimiento Gestiones Comerciales",
+    slaType: "24h",
+    slaLabel: "24h (Recuperación línea) / Máximo 7 días (Consultas)",
+    creationMode: "Manual (Tipo: Personal)",
+    whenWhy: [
+      "Recuperación de Línea Fija y/o móvil (agendar a 24h para reposicionamiento a tarifa destino).",
+      "El cliente indica que no quiere iniciar el proceso de GDD de forma online.",
+      "Solicitudes donde hay que volver a contactar para tramitar (ej. consulta de traslado), siempre que NO supere los 7 días."
+    ],
+    whenNot: [
+      "No aplica a 1002.",
+      "No agendar a más de 7 días."
+    ],
+    steps: [
+      "Comprobar que no exista agenda previa.",
+      "Abrir Agenda Personal -> Motivo: Gestión Propia / Submotivo: Seguimiento Gestiones Comerciales.",
+      "Pactar fecha/hora con el cliente (24h recuperación línea; máx. 7 días resto).",
+      "Si tras 5 intentos no localizas al cliente, enviar SMS y cerrar agenda."
+    ],
+    script: `1. "Yo me encargo de darte seguimiento y de informarte: no tienes que volver a llamar."
+2. "Tendré información en X horas/días, ¿cuándo te viene bien quedar para que te llame?"`
+  },
+  {
+    id: "personal-aplazada-seguimiento",
+    category: "Agenda Personal (Gestión Propia)",
+    title: "Gestión Aplazada / Seguimiento Pedido (1h)",
+    shortDesc: "Contingencia seguimiento cerrado <60 días o SAP entregado pendiente de cerrar",
+    type: "personal",
+    channels: ["1004"],
+    motivo: "Gestión Propia / Provisión - Seguimiento Pedido",
+    submotivo: "Gestión Aplazada / Seguimiento de Pedido CT",
+    slaType: "custom",
+    slaLabel: "1 hora (SAP entregado) o tras respuesta ITSM (<60 días)",
+    creationMode: "Manual (Tipo: Personal)",
+    whenWhy: [
+      "Seguimiento cerrado automático <60 días: abrir ITSM Panel + Agenda Personal (Gestión Propia / Gestión Aplazada). Al reactivarse, abrir agenda CIAC.",
+      "Pedido entregado según cliente y SAP pero tarea aún no Terminada: Agenda Personal (Provisión - Seguimiento Pedido) para esperar 1 hora a que pase a Terminada y lanzar MQCTG."
+    ],
+    whenNot: [
+      "Si el seguimiento se cerró hace >60 días: usar directamente agenda grupal Postventa Logística / Sin Seguimiento."
+    ],
+    steps: [
+      "Abrir Agenda Personal correspondiente para retener el caso temporalmente.",
+      "En cuanto se active el seguimiento o la tarea pase a Terminada, abrir la agenda grupal de MQCTG hacia CIAC."
+    ],
+    script: `"Voy a realizar una comprobación interna para activar el seguimiento de tu pedido y en cuanto esté listo gestionaremos el aviso con nuestros compañeros de logística."`
+  },
+
+  // ==================== NO APLICA MQCTG ====================
+  {
+    id: "no-facturacion",
+    category: "⛔ Casos donde NO se hace MQCTG",
+    title: "Reclamaciones de Facturación (Estándar)",
+    shortDesc: "NUNCA MQCTG · Lo gestiona CGR con sus propias citas",
+    type: "no",
+    channels: ["1004", "1002"],
+    motivo: "NO ABRIR AGENDA MQCTG",
+    submotivo: "Consultar citas CGR_SEGUIMIENTO RECLAMACIÓN",
+    slaType: "none",
+    slaLabel: "Plazo RK: 24h laborables (09-21h)",
+    creationMode: "No aplica MQCTG",
+    whenWhy: [
+      "En Reclamaciones de Facturación estándar NUNCA debes realizar MQCTG.",
+      "Si está contestada: informar respuesta (reabrir solo si aporta info nueva o error y está en cierre definitivo).",
+      "Si está en plazo: informar plazo de 24h laborables (09 a 21h).",
+      "Si es RK Promesa/Estudio o está fuera de plazo: consultar las citas de CGR (Llamada a cliente / Aprobación de importes / Me quedo con tu gestión) e informar el nombre del especialista CGR."
+    ],
+    whenNot: [
+      "Única excepción: Reclamaciones de Facturación de TV Sat independiente >48h laborables (esa sí lleva MQCTG)."
+    ],
+    steps: [
+      "Revisar estado de la RK (Contestada, En plazo, Promesa/Estudio, o Fuera de plazo).",
+      "Si está fuera de plazo, revisar cita 'CGR_SEGUIMIENTO RECLAMACIÓN' y leer el mensaje verbal correspondiente según submotivo."
+    ],
+    script: `[Si cita CGR Llamada a cliente]: "Tu reclamación ya está resuelta y nuestro compañero especialista [NOMBRE CGR] está intentando localizarte para darte todos los detalles. Veo aquí que tiene programada la llamada el [FECHA]. No tienes que hacer nada más."
+[Si RK Promesa/Estudio]: "En este momento la resolución de tu reclamación está siendo revisada por un agente especialista y en los próximos días te informará por escrito de todos los detalles."`
+  },
+  {
+    id: "no-averia-movil",
+    category: "⛔ Casos donde NO se hace MQCTG",
+    title: "Avería Móvil",
+    shortDesc: "Excepción expresa: NO procede seguimiento ni MQCTG",
+    type: "no",
+    channels: ["1004", "1002"],
+    motivo: "NO ABRIR AGENDA MQCTG",
+    submotivo: "Solo informar al cliente",
+    slaType: "none",
+    slaLabel: "Sin plazo exacto / Sin MQCTG",
+    creationMode: "No aplica MQCTG",
+    whenWhy: [
+      "Por normativa de la operativa (pág. 21), en averías de línea móvil NO procede realizar seguimiento ni abrir MQCTG en ningún caso."
+    ],
+    whenNot: [
+      "No abrir agenda grupal hacia CIAC ni prometer una llamada de seguimiento."
+    ],
+    steps: [
+      "Comprobar la incidencia móvil y trasladar el argumentario oficial de disculpa y prioridad máxima."
+    ],
+    script: `"Estamos trabajando para resolver la incidencia lo antes posible. Aunque no podemos facilitarte un plazo exacto, te aseguramos que estamos haciendo todo lo necesario para solucionarlo con la máxima prioridad."`
+  },
+  {
+    id: "no-pedido-concatenado",
+    category: "⛔ Casos donde NO se hace MQCTG",
+    title: "Pedido Concatenado (Firma OTP)",
+    shortDesc: "No va a CIAC · Lo siguen los compañeros del BO de OTP",
+    type: "no",
+    channels: ["1004"],
+    motivo: "NO ABRIR AGENDA CIAC",
+    submotivo: "Check en pantalla Firma por OTP",
+    slaType: "none",
+    slaLabel: "Seguimiento por BO de OTP",
+    creationMode: "Check '¿Es necesaria alguna gestión posterior?' en OTP",
+    whenWhy: [
+      "Cuando el cliente solicita varios pedidos encadenados y para tramitar el 2º/3º deben finalizar o firmarse los anteriores.",
+      "Al enviar el OTP desasistido, se marca el check 'Sí' y se detalla en Observaciones lo que el Back (BO de OTP) debe gestionar después."
+    ],
+    whenNot: [
+      "No abrir agenda grupal de MQCTG para CIAC."
+    ],
+    steps: [
+      "En pantalla de Firma por OTP, seleccionar línea de envío OTP.",
+      "Marcar el check 'Sí' en 'Tras finalizar este pedido ¿Es necesaria alguna gestión posterior?'.",
+      "Dejar en Observaciones todo el detalle para que el BO de OTP realice la gestión posterior."
+    ],
+    script: `"Te envío el enlace para firmar el primer pedido por OTP. He dejado anotada la gestión posterior para que nuestros compañeros de Back Office completen el resto en cuanto quede firmado."`
+  }
+];
+
+let state = {
+  channel: "all",
+  type: "all",
+  sla: "all",
+  selectedId: AGENDAS[0].id
+};
+
+// Populate reference table modal
+function populateRefTable() {
+  const tbody = document.getElementById("refTableBody");
+  tbody.innerHTML = AGENDAS.filter(a => a.type !== "no").map(a => `
+    <tr>
+      <td><span class="badge ${a.type === 'ciac' ? 'badge-ciac' : 'badge-personal'}">${a.type === 'ciac' ? 'Grupal (CIAC)' : 'Personal'}</span></td>
+      <td><strong>${a.motivo}</strong></td>
+      <td>${a.submotivo}</td>
+      <td>${a.slaLabel}</td>
+    </tr>
+  `).join("");
+}
+
+function setFilter(key, val, btn) {
+  state[key] = val;
+  btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  renderList();
+}
+
+function getFilteredAgendas() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  return AGENDAS.filter(a => {
+    if (state.channel !== "all" && !a.channels.includes(state.channel)) return false;
+    if (state.type !== "all" && a.type !== state.type) return false;
+    if (state.sla !== "all") {
+      if (state.sla === "same_day" && a.slaType !== "same_day" && a.id !== "prov-autoinstalacion") return false;
+      if (state.sla === "24h" && a.slaType !== "24h" && a.slaType !== "24h_tech") return false;
+      if (state.sla === "48h" && a.slaType !== "48h") return false;
+    }
+    if (q) {
+      const hay = [
+        a.title, a.category, a.shortDesc, a.motivo, a.submotivo,
+        a.slaLabel, ...a.whenWhy, ...a.whenNot
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderList() {
+  const list = document.getElementById("agendaList");
+  const filtered = getFilteredAgendas();
+  document.getElementById("countBadge").textContent = filtered.length;
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty-state">No hay casuísticas que coincidan con tu búsqueda o filtros.</div>`;
+    return;
+  }
+
+  if (!filtered.some(a => a.id === state.selectedId)) {
+    state.selectedId = filtered[0].id;
+    renderDetail();
+  }
+
+  // Group by category
+  const groups = {};
+  filtered.forEach(a => {
+    if (!groups[a.category]) groups[a.category] = [];
+    groups[a.category].push(a);
+  });
+
+  let html = "";
+  for (const [cat, items] of Object.entries(groups)) {
+    html += `<div class="cat-label">${cat}</div>`;
+    items.forEach(a => {
+      const badgeClass = a.type === "ciac" ? "badge-ciac" : a.type === "personal" ? "badge-personal" : "badge-no";
+      const badgeText = a.type === "ciac" ? "CIAC" : a.type === "personal" ? "Personal" : "NO MQCTG";
+      html += `
+        <button class="agenda-item ${a.id === state.selectedId ? 'active' : ''}" onclick="selectAgenda('${a.id}')">
+          <div class="agenda-item-top">
+            <span class="agenda-title">${a.title}</span>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <span class="agenda-sub">${a.shortDesc}</span>
+        </button>
+      `;
+    });
+  }
+  list.innerHTML = html;
+}
+
+function selectAgenda(id) {
+  state.selectedId = id;
+  renderList();
+  renderDetail();
+}
+
+function toLocalInputValue(d) {
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function isHoliday(date) {
+  const pad = n => String(n).padStart(2, "0");
+  const mmdd = `${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+  const ymd = `${date.getFullYear()}-${mmdd}`;
+  return HOLIDAYS_MMDD.includes(mmdd) || HOLIDAYS_EXACT.includes(ymd);
+}
+
+function isBusinessDay(date) {
+  const day = date.getDay();
+  return day !== 0 && day !== 6 && !isHoliday(date);
+}
+
+function nextBusinessDay(date) {
+  const d = new Date(date.getTime());
+  do {
+    d.setDate(d.getDate() + 1);
+  } while (!isBusinessDay(d));
+  return d;
+}
+
+function formatDateES(d) {
+  return d.toLocaleDateString("es-ES", {
+    weekday: "long",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  });
+}
+
+function formatTimeES(d) {
+  return d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+}
+
+function clampToWindow(d, maxHour, maxMin) {
+  let res = new Date(d.getTime());
+  if (!isBusinessDay(res)) {
+    res = nextBusinessDay(res);
+    res.setHours(9, 0, 0, 0);
+    return res;
+  }
+  const mins = res.getHours() * 60 + res.getMinutes();
+  const minOpen = 9 * 60;
+  const maxClose = maxHour * 60 + maxMin;
+
+  if (mins < minOpen) {
+    res.setHours(9, 0, 0, 0);
+  } else if (mins > maxClose) {
+    res = nextBusinessDay(res);
+    res.setHours(9, 0, 0, 0);
+  }
+  return res;
+}
+
+function addBusinessDays(startDate, businessDaysToAdd, maxHour, maxMin) {
+  let d = new Date(startDate.getTime());
+  // Si se abre en fin de semana o festivo, el reloj empieza el siguiente día laborable a las 09:00
+  if (!isBusinessDay(d)) {
+    d = nextBusinessDay(d);
+    d.setHours(9, 0, 0, 0);
+  }
+  let added = 0;
+  while (added < businessDaysToAdd) {
+    d.setDate(d.getDate() + 1);
+    if (isBusinessDay(d)) {
+      added++;
+    }
+  }
+  return clampToWindow(d, maxHour, maxMin);
+}
+
+function calculateSchedule() {
+  const a = AGENDAS.find(x => x.id === state.selectedId);
+  const resEl = document.getElementById("calcResultBox");
+  const alertEl = document.getElementById("calcAlertBox");
+  if (!a || !resEl) return;
+
+  if (a.slaType === "none") {
+    resEl.className = "calc-result warn-no";
+    resEl.innerHTML = `
+      <div class="calc-result-main">
+        <div class="label">Acción recomendada</div>
+        <div class="value">⛔ NO agendar MQCTG</div>
+        <div class="sub">${a.slaLabel}</div>
+      </div>
+    `;
+    alertEl.innerHTML = "";
+    return;
+  }
+
+  const callInput = document.getElementById("callDateTime");
+  const queueInput = document.getElementById("queueType");
+  const techInput = document.getElementById("techDateTime");
+
+  const callDate = callInput && callInput.value ? new Date(callInput.value) : new Date();
+  const isInsatisfechos = queueInput && queueInput.value === "insatisfechos";
+  const maxHour = isInsatisfechos ? 15 : 22;
+  const maxMin = isInsatisfechos ? 30 : 0;
+  const closeStr = isInsatisfechos ? "15:30" : "22:00";
+
+  let targetDate;
+  let explanation = "";
+
+  if (a.slaType === "same_day") {
+    targetDate = clampToWindow(callDate, maxHour, maxMin);
+    if (isBusinessDay(callDate) && (callDate.getHours() * 60 + callDate.getMinutes()) <= (maxHour * 60 + maxMin)) {
+      explanation = `Mismo día laborable (ajustando la hora a la preferencia del cliente entre ${formatTimeES(targetDate)} y ${closeStr}).`;
+    } else {
+      explanation = `Al ser fin de semana, festivo o fuera de horario (${closeStr}), pasa al siguiente día laborable.`;
+    }
+  } else if (a.slaType === "24h" || a.slaType === "24h_tech") {
+    targetDate = addBusinessDays(callDate, 1, maxHour, maxMin);
+    explanation = `Mínimo 24h laborables desde la apertura/priorización (nunca antes).`;
+
+    if (a.slaType === "24h_tech" && techInput && techInput.value) {
+      const techDate = new Date(techInput.value);
+      // Posterior a la cita técnica (margen +1h para que el técnico finalice)
+      const afterTech = clampToWindow(new Date(techDate.getTime() + 60 * 60 * 1000), maxHour, maxMin);
+      if (afterTech > targetDate) {
+        targetDate = afterTech;
+        explanation = `Posterior a la cita del técnico (${formatDateES(techDate)} ${formatTimeES(techDate)}) y cumpliendo el mínimo de 24h laborables.`;
+      } else {
+        explanation = `La cita técnica es antes de las 24h; recuerda que NUNCA puedes agendar antes de las 24h laborables.`;
+      }
+    }
+  } else if (a.slaType === "48h") {
+    targetDate = addBusinessDays(callDate, 2, maxHour, maxMin);
+    explanation = `Mínimo 48h laborables (2 días laborables completos, saltando fines de semana y festivos nacionales).`;
+  } else if (a.slaType === "custom") {
+    targetDate = clampToWindow(new Date(callDate.getTime() + 60 * 60 * 1000), maxHour, maxMin);
+    explanation = `Agenda Personal: acuerda fecha/hora con el cliente dentro del horario laboral (09:00 a ${closeStr}).`;
+  }
+
+  const dayStr = formatDateES(targetDate);
+  const timeStr = formatTimeES(targetDate);
+  const capitalizedDay = dayStr.charAt(0).toUpperCase() + dayStr.slice(1);
+
+  resEl.className = "calc-result";
+  resEl.innerHTML = `
+    <div class="calc-result-main">
+      <div class="label">Fecha y hora mínima permitida para agendar</div>
+      <div class="value">📅 ${capitalizedDay} · a partir de las ${timeStr}h</div>
+      <div class="sub">${explanation} Franja hábil ese día: <strong>${timeStr}h a ${closeStr}h</strong>.</div>
+    </div>
+  `;
+
+  let alerts = "";
+  if (a.noSameDayCheck) {
+    alerts += `<div class="calc-alert amber">⚠️ <strong>IMPORTANTE:</strong> Selecciona la fecha manualmente en el calendario. <strong>NO marques el check "Cita en el día"</strong>.</div>`;
+  }
+  if (isInsatisfechos) {
+    alerts += `<div class="calc-alert blue">ℹ️ Horario <strong>Insatisfechos</strong> activo: solo de Lunes a Viernes de <strong>09:00 a 15:30h</strong>.</div>`;
+  }
+  if (isHoliday(callDate)) {
+    alerts += `<div class="calc-alert red">📌 La fecha de llamada introducida corresponde a un <strong>festivo nacional</strong>; el cálculo se ha desplazado al siguiente día laborable.</div>`;
+  }
+  alertEl.innerHTML = alerts;
+}
+
+function renderDetail() {
+  const a = AGENDAS.find(x => x.id === state.selectedId);
+  if (!a) return;
+
+  const panel = document.getElementById("detailPanel");
+  const typeBadge = a.type === "ciac"
+    ? `<span class="badge badge-ciac">Agenda Grupal (MQCTG → CIAC)</span>`
+    : a.type === "personal"
+    ? `<span class="badge badge-personal">Agenda Personal (Gestión Propia)</span>`
+    : `<span class="badge badge-no">⛔ NO aplica MQCTG</span>`;
+
+  const channelBadge = a.channels.length === 2
+    ? `<span class="badge badge-both">Aplica 1004 y 1002</span>`
+    : `<span class="badge badge-1004">Solo 1004 (No aplica 1002)</span>`;
+
+  const motivoClass = a.type === "no" ? "no-mqctg" : a.type === "personal" ? "personal" : "";
+  const nowVal = toLocalInputValue(new Date());
+
+  panel.innerHTML = `
+    <!-- Header & Motivo -->
+    <div class="card">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title">${a.title}</div>
+          <div class="badge-row">
+            ${typeBadge}
+            ${channelBadge}
+            <span class="badge badge-sla">⏱ ${a.slaLabel}</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px; color:var(--muted); text-align:right;">
+          <div><strong>Apertura:</strong> ${a.creationMode}</div>
+          <div><strong>Área:</strong> ${a.category}</div>
+        </div>
+      </div>
+
+      <div class="motivo-box ${motivoClass}">
+        <div class="motivo-grid">
+          <div class="motivo-field">
+            <span>Motivo en Agenda</span>
+            <strong>${a.motivo}</strong>
+          </div>
+          <div class="motivo-field">
+            <span>Submotivo en Agenda</span>
+            <strong>${a.submotivo}</strong>
+          </div>
+        </div>
+        <button class="btn-copy" onclick="copyText('${a.motivo.replace(/'/g,"\\'")} / ${a.submotivo.replace(/'/g,"\\'")}')">📋 Copiar Motivo</button>
+      </div>
+    </div>
+
+    <!-- Calculadora de Fecha y Hora -->
+    <div class="card calc-card">
+      <div class="section-title">🧮 Calculadora de Hora Correcta de Agendamiento</div>
+      ${a.slaType !== "none" ? `
+      <div class="calc-inputs">
+        <div class="field">
+          <label for="callDateTime">Fecha y hora de la llamada / apertura</label>
+          <input type="datetime-local" id="callDateTime" value="${nowVal}" onchange="calculateSchedule()" />
+        </div>
+        <div class="field">
+          <label for="queueType">Tipo de cola / horario</label>
+          <select id="queueType" onchange="calculateSchedule()">
+            <option value="normal">General (L-V 09:00 a 22:00h)</option>
+            <option value="insatisfechos">Insatisfechos (L-V 09:00 a 15:30h)</option>
+          </select>
+        </div>
+        ${a.slaType === "24h_tech" ? `
+        <div class="field">
+          <label for="techDateTime">Cita de técnico/instalación (opcional)</label>
+          <input type="datetime-local" id="techDateTime" onchange="calculateSchedule()" />
+        </div>` : ""}
+      </div>` : ""}
+      <div id="calcResultBox" class="calc-result"></div>
+      <div id="calcAlertBox"></div>
+    </div>
+
+    <!-- Cuándo y Por qué vs Cuándo NO -->
+    <div class="info-grid">
+      <div class="card">
+        <div class="section-title">✅ Cuándo se hace y por qué</div>
+        <ul class="info-list">
+          ${a.whenWhy.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+      </div>
+      <div class="card">
+        <div class="section-title">⛔ Cuándo NO hacerlo (Errores frecuentes)</div>
+        <ul class="info-list no-list">
+          ${a.whenNot.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Checklist de Pasos -->
+    <div class="card">
+      <div class="section-title">☑️ Checklist paso a paso en sistema</div>
+      <div class="checklist">
+        ${a.steps.map((s, idx) => `
+          <label class="check-item" onclick="this.classList.toggle('checked', this.querySelector('input').checked)">
+            <input type="checkbox" />
+            <span><strong>Paso ${idx + 1}:</strong> ${s}</span>
+          </label>
+        `).join("")}
+      </div>
+    </div>
+
+    <!-- Argumentario -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="section-title" style="margin-bottom:0;">💬 Argumentario oficial para el cliente</div>
+        <button class="btn-copy" onclick="copyText(document.getElementById('scriptText').innerText)">📋 Copiar Guion</button>
+      </div>
+      <div class="script-box" id="scriptText">${a.script}</div>
+      ${a.type === "ciac" ? `
+      <div class="script-note">
+        <strong>Si no aparece nombre de gestor asignado al crear la cita:</strong>
+        "Vas a recibir un mensaje recordándote la cita que acabamos de concretar y el nombre del compañero que se va a encargar personalmente de tu caso. Estará informándote en todo momento hasta que se solucione. No tienes que volver a llamar."
+      </div>` : ""}
+    </div>
+  `;
+
+  calculateSchedule();
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const t = document.getElementById("toast");
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  });
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+populateRefTable();
+renderList();
+renderDetail();
+</script>
+</body>
+</html>
