@@ -1854,11 +1854,15 @@ function calculateSchedule() {
   let explanation = "";
 
   if (a.slaType === "same_day") {
-    targetDate = clampToWindow(callDate, maxHour, maxMin);
-    if (isBusinessDay(callDate) && (callDate.getHours() * 60 + callDate.getMinutes()) <= (maxHour * 60 + maxMin)) {
-      explanation = `Mismo día laborable (ajustando la hora a la preferencia del cliente entre ${formatTimeES(targetDate)} y ${closeStr}).`;
+    const plusOneHour = new Date(callDate.getTime() + 60 * 60 * 1000);
+    targetDate = clampToWindow(plusOneHour, maxHour, maxMin);
+    const sameDayValid = isBusinessDay(callDate) &&
+      plusOneHour.getDate() === callDate.getDate() &&
+      (plusOneHour.getHours() * 60 + plusOneHour.getMinutes()) <= (maxHour * 60 + maxMin);
+    if (sameDayValid) {
+      explanation = `Mismo día laborable con margen mínimo de +1 hora para asignación al CIAC (franja válida entre ${formatTimeES(targetDate)} y ${closeStr}).`;
     } else {
-      explanation = `Al ser fin de semana, festivo o fuera de horario (${closeStr}), pasa al siguiente día laborable.`;
+      explanation = `Al ser fin de semana, festivo o quedar menos de 1 hora antes del cierre (${closeStr}), pasa al siguiente día laborable.`;
     }
   } else if (a.slaType === "24h" || a.slaType === "24h_tech") {
     targetDate = addBusinessDays(callDate, 1, maxHour, maxMin);
@@ -1898,7 +1902,7 @@ function calculateSchedule() {
 
   let alerts = "";
   if (a.noSameDayCheck) {
-    alerts += `<div class="calc-alert amber">⚠️ <strong>IMPORTANTE:</strong> Selecciona la fecha manualmente en el calendario. <strong>NO marques el check "Cita en el día"</strong>.</div>`;
+    alerts += `<div class="calc-alert amber">⚠️ <strong>IMPORTANTE:</strong> Deja al menos <strong>1 hora de margen</strong> para que el CIAC asigne la agenda y selecciona la fecha manualmente en el calendario (<strong>NO marques el check "Cita en el día"</strong>).</div>`;
   }
   if (isInsatisfechos) {
     alerts += `<div class="calc-alert blue">ℹ️ Horario <strong>Insatisfechos</strong> activo: solo de Lunes a Viernes de <strong>09:00 a 15:30h</strong>.</div>`;
